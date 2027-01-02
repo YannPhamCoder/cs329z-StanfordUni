@@ -19,35 +19,25 @@ def render_tools(schemas: list[dict]) -> str:
     )
 
     return f"""
-You have access to the following tools:
+Available tools:
 
 {tools_json}
 
-Tool calling instructions:
+To invoke a tool, return one JSON object
+enclosed by the following delimiters:
 
-1. Use tools when the user's request requires them.
+{START_TAG}
+{{"name":"tool_name","args":{{"parameter":"value"}}}}
+{END_TAG}
 
-2. To call a tool, use exactly this format:
+Use the actual tool name and arguments
+from the available schemas.
 
-<tool_call>
-{{"name": "tool_name", "args": {{"parameter": "value"}}}}
-</tool_call>
+Emit at most one tool call per response.
+The harness executes the call and returns its result.
 
-3. Use exact tool names and parameter names.
-
-4. Follow the JSON Schema for argument types
-   and required parameters.
-
-5. Emit at most one tool call per response.
-
-6. Use valid JSON.
-
-7. After calling a tool, wait for its result.
-
-8. If no tool is needed, answer normally
-   without tool_call tags.
-
-9. Never invent tool results.
+If no tool is needed, answer normally.
+Never invent tool results.
 """
 
 

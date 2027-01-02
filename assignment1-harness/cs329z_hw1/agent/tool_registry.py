@@ -12,6 +12,11 @@ class ToolRegistry:
             for tool in tools
         }
 
+
+    def get_tool(self, name: str) -> ToolSpec | None:
+        return self.tools.get(name)
+
+    
     def schemas(self) -> list[dict]:
 
         return [
